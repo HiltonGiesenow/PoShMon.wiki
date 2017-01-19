@@ -1,3 +1,20 @@
+0.8.3
+* Reduced duplication in Test code for Stopwatch
+* Fixed naming for 'Free Percent' column in Memory Test
+* For 'Critical' (i.e. NotifyOnFailure) runs, set Email Priority to High if failure occurs
+* For Exception notifications, set Email Priority to High
+* Convert all Tests that used a PSSession parameter to using PoShMonConfiguration - improves testability
+* Added Unit Tests for every main Test-* function
+
+0.8.2
+* Added date to UserProfileSync output
+* Added a function to initialise output for all Test methods
+* Added PoShMon version to email output
+* Added Farm Health Test (SharePoint) - not active
+
+0.8.1
+* Fixing a bug in the SharePoint UPS sync query for datetime
+
 0.8.0
 * Added User Profile Sync monitoring for SharePoint 2010/2013 FIM service
 * Added CPU monitoring
