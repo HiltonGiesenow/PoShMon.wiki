@@ -14,7 +14,7 @@ Function Repair-SP
     Repair-SPConfigCache @PSBoundParameters
 }
 ```
-Where Repaie-SPConfigCache looks similar to this:
+Where Repair-SPConfigCache looks similar to this:
 ```
 Function Repair-SPConfigCache
 {
