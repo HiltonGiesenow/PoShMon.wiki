@@ -1,4 +1,4 @@
-General
-Operating System
-Notifications
-Website
+* General
+* Operating System
+* Notifications
+* Website
