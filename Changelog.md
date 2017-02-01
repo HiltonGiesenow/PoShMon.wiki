@@ -1,3 +1,9 @@
+0.10.1
+* Added Proxy settings to enable PushBullet and 0365 Teams connectivity
+* Introduced a 'minimum configuration' for local machine monitoring
+* Fixed bug in SharePoint UPS Sync monitor
+* Added Resolver for High CPU usage while SharePoint Search Index is running
+
 0.9.1
 * Fixed a bug crossing hour and day boundaries for Server Time test
 * Fixed a bug with Services on server testing in non-SharePoint environments
