@@ -3,6 +3,10 @@
 * Introduced a 'minimum configuration' for local machine monitoring
 * Fixed bug in SharePoint UPS Sync monitor
 * Added Resolver for High CPU usage while SharePoint Search Index is running
+* Improved Verbose output logging
+* Added option for harddrive space to track by percent
+* Add a check for any invalid TestsToSkip
+* Fixed bug in Update-PoShMon
 
 0.9.1
 * Fixed a bug crossing hour and day boundaries for Server Time test
