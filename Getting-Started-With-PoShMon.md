@@ -91,10 +91,10 @@ That's it for now for a Quick Start. To find out more, please choose from the fo
 * I want to **monitor a remote server** or set of servers
 * I want to **monitor a SharePoint server** or farm
 * I want to **get notified** of all the monitoring output
-  ** I want to get notified only when things **fail**
-  ** I want to get notified to my mobile device via **PushBullet**
-  ** I want my team to get notified to our **Office 365 Teams** channel
+    * I want to get notified only when things **fail**
+    * I want to get notified to my mobile device via **PushBullet**
+    * I want my team to get notified to our **Office 365 Teams** channel
 * I want to **schedule PoShMon** to run automatically
 * I want to **skip** certain tests
-  ** I want to find out **which tests exist** in PoShMon
+    * I want to find out **which tests exist** in PoShMon
 * I want to **change a monitoring threshhold** (e.g. CPU, memory, hard drive)
