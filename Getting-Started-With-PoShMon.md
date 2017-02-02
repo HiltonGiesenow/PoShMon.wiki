@@ -1,5 +1,3 @@
-## DOCS - WORK IN PROGRESS! ##
-
 Thanks for choosing PoShMon as your monitoring solution! This guide will help you get it installed and to get started with your first monitoring run.
 
 ### Table of Contents
@@ -75,13 +73,7 @@ VERBOSE: Complete 'Server CPU Load Review' Test, Issues Found: Yes
 VERBOSE: Initiating 'Memory Review' Test...
 VERBOSE: 	MyMachine : 7.88 : 2.51
 VERBOSE: Complete 'Memory Review' Test, Issues Found: No
-VERBOSE: Initiating 'Harddrive Space Review' Test...
-VERBOSE: 	MyMachine
-VERBOSE: 		C: : 237.92 : 53.39
-VERBOSE: Complete 'Harddrive Space Review' Test, Issues Found: No
-VERBOSE: Initiating 'Server Clock Review' Test...
-VERBOSE: 	MyMachine: 8:13 AM
-VERBOSE: Complete 'Server Clock Review' Test, Issues Found: No
+...
 ```
 Note our Warning appearing inside there, but this time it's in context with all the tests being run. Each test will report that it's starting and ending, as well as providing information about what it discovers.
 
