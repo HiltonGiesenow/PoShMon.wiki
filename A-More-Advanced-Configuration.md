@@ -1,0 +1,90 @@
+Building on the example in the [Getting Started](https://github.com/HiltonGiesenow/PoShMon/wiki/Getting-Started-With-PoShMon) guide, you might be starting with a simple one-line PoShMon command like the following:
+
+**`PS> Invoke-OSMonitoring -PoShMonConfiguration (New-PoShMonConfiguration { OperatingSystem -CPULoadThresholdPercent 5 }) -Verbose`**
+
+At the moment this is fine, because there's not much configuration we're providing. However, as we start to add settings, like a list of servers to monitor, what services and event log settings we want to include, various notification settings (e.g. email, PushBullet and so on) then having this all on one line is going to get messy. Let's look at splitting it out into something more manageable.
+
+First, let's split out the creating of the Configuration object, as follows:
+
+```
+$poShMonConfiguration = New-PoShMonConfiguration { OperatingSystem -CPULoadThresholdPercent 5 }
+
+Invoke-OSMonitoring -PoShMonConfiguration $poShMonConfiguration -Verbose
+```
+
+Now the script looks a little cleaner, but we can also split out the New-PoShMonConfiguration command on to multiple lines, because it will likely grow as we add settings. Let's do the following:
+
+```
+$poShMonConfiguration = New-PoShMonConfiguration {
+            OperatingSystem -CPULoadThresholdPercent 5
+        }
+
+Invoke-OSMonitoring -PoShMonConfiguration $poShMonConfiguration -Verbose
+```
+
+This looks a bit neater, but let's change the settings to something more realistic. We'll take out the CPU threshold setting, and add in a list of the Event Log levels to scan for as well as a Windows Service we'd like to make sure is in a Running state on the servers.
+
+```
+$poShMonConfiguration = New-PoShMonConfiguration {
+            OperatingSystem -EventLogCodes 'Error','Warning' -WindowsServices 'BITS'
+        }
+
+Invoke-OSMonitoring -PoShMonConfiguration $poShMonConfiguration -Verbose
+```
+
+We're now ready to add the next setting, which is the set of servers we want to monitor. This requires us to add the "General" configuration element, as follows:
+
+```
+$poShMonConfiguration = New-PoShMonConfiguration {
+            General -MinutesToScanHistory 30 -ServerNames 'Server1','Server2'
+            OperatingSystem -EventLogCodes 'Error','Warning' -WindowsServices 'BITS'
+        }
+
+Invoke-OSMonitoring -PoShMonConfiguration $poShMonConfiguration -Verbose
+```
+
+To make the example a little more complete, I've also told PoShMon how far back in time to go when analysing things like the Event Log history or any similar history logs (such as the Timer Job and User Profile Sync histories for SharePoint monitoring). Let's also add some email notification settings:
+
+```
+$poShMonConfiguration = New-PoShMonConfiguration {
+            General -MinutesToScanHistory 30 -ServerNames 'Server1','Server2'
+            OperatingSystem -EventLogCodes 'Error','Warning' -WindowsServices 'BITS'
+            Notifications {
+                Email -ToAddress "me@company.com" -FromAddress "monitoring@company.com" -SmtpServer "smtp.company.com" -Port 1234
+            }
+        }
+
+Invoke-OSMonitoring -PoShMonConfiguration $poShMonConfiguration -Verbose
+```
+
+Now, this is definitely better than a one-liner, but you might still find it a little too compressed. Luckily, we can use PowerShell's multi-line character, the '`' character, to split some of these settings out even further, as follows:
+
+```
+$poShMonConfiguration = New-PoShMonConfiguration {
+            General `
+                -MinutesToScanHistory 30 `
+                -ServerNames 'Server1','Server2'
+            OperatingSystem `
+                -EventLogCodes 'Error','Warning' `
+                -WindowsServices 'BITS'
+            Notifications {
+                Email `
+                    -ToAddress "me@company.com" `
+                    -FromAddress "monitoring@company.com" `
+                    -SmtpServer "smtp.company.com" `
+                    -Port 1234
+            }
+        }
+
+Invoke-OSMonitoring -PoShMonConfiguration $poShMonConfiguration -Verbose
+```
+
+Now, this is (imho) a lot more readable. It's a little 'high' in that there's a longer scroll bar, but the ISE, for instance, will let me collapse that down (using the '-' sign in the margin) to just
+
+```
+$poShMonConfiguration = New-PoShMonConfiguration {...}
+
+Invoke-OSMonitoring -PoShMonConfiguration $poShMonConfiguration -Verbose
+```
+
+HOWEVER, there's one really important thing you need to be careful of now - the line continuation ('`' character). If you miss one, it will misconfigure the monitoring! Depending on what you misconfigure, it might tell you easily, but it also might not so **use with caution**. 
