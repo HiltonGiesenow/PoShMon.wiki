@@ -4,6 +4,11 @@ Thanks for choosing PoShMon as your monitoring solution! This guide will help yo
 
 To get started with PoShMon, you first need to install the actual PowerShell module. After that you'll be able to run the specific monitoring commands based on what you're trying to monitor. This page will show more about how to do both.
 
+### Table of Contents
+* [Installation Instructions](https://github.com/HiltonGiesenow/PoShMon/wiki/Getting-Started-With-PoShMon#installation-instructions)
+* [Running Your First Monitoring Task](https://github.com/HiltonGiesenow/PoShMon/wiki/Getting-Started-With-PoShMon#running-your-first-monitoring-task)
+* [I Want To...](https://github.com/HiltonGiesenow/PoShMon/wiki/Getting-Started-With-PoShMon#i-want-to)
+
 ## Installation Instructions
 PoShMon can be run from a server or even directly from your workstation, but you first need to make sure that the PowerShell module is installed on the machine in question. PoShMon is available on the [PowerShell Gallery](https://www.powershellgallery.com/packages/PoShMon) so you can install it directly from the gallery onto your local workstation or server using
 
@@ -17,7 +22,7 @@ After installing the module, it should be loaded from the PowerShell modules fol
 
 As an alternative, if you want to run the latest checked-in version of the code directly from GitHub, you can Clone or download this GitHub repo to get the latest copy, but you'll need to run the `Import-Module` command after that, pointing to the downloaded PoShMon.psd1 file.
 
-## Running a Monitoring Task
+## Running Your First Monitoring Task
 Once you've installed the module, you can immediately run a monitoring task with just one command:
 
 `PS> Invoke-OSMonitoring -PoShMonConfiguration (New-PoShMonConfiguration {}) `
@@ -57,6 +62,7 @@ We might also want to see more explicitly what PoShMon is actually doing. To do 
 
 `PS> Invoke-OSMonitoring -PoShMonConfiguration (New-PoShMonConfiguration { OperatingSystem -CPULoadThresholdPercent 5 }) -Verbose`
 
+## I Want To...
 Now you'd see output similar to:
 
 ```
