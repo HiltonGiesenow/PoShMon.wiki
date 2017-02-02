@@ -2,8 +2,6 @@
 
 Thanks for choosing PoShMon as your monitoring solution! This guide will help you get it installed and get started with your first monitoring run.
 
-To get started with PoShMon, you first need to install the actual PowerShell module. After that you'll be able to run the specific monitoring commands based on what you're trying to monitor. This page will show more about how to do both.
-
 ### Table of Contents
 * [Installation Instructions](https://github.com/HiltonGiesenow/PoShMon/wiki/Getting-Started-With-PoShMon#installation-instructions)
 * [Running Your First Monitoring Task](https://github.com/HiltonGiesenow/PoShMon/wiki/Getting-Started-With-PoShMon#running-your-first-monitoring-task)
