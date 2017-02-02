@@ -1,6 +1,6 @@
 ## DOCS - WORK IN PROGRESS! ##
 
-Thanks for choosing PoShMon as your monitoring solution! This guide will help you get it installed and get started with your first monitoring run.
+Thanks for choosing PoShMon as your monitoring solution! This guide will help you get it installed and to get started with your first monitoring run.
 
 ### Table of Contents
 * [Installation Instructions](https://github.com/HiltonGiesenow/PoShMon/wiki/Getting-Started-With-PoShMon#installation-instructions)
@@ -8,22 +8,23 @@ Thanks for choosing PoShMon as your monitoring solution! This guide will help yo
 * [I Want To...](https://github.com/HiltonGiesenow/PoShMon/wiki/Getting-Started-With-PoShMon#i-want-to)
 
 ## Installation Instructions
-PoShMon can be run from a server or even directly from your workstation, but you first need to make sure that the PowerShell module is installed on the machine in question. PoShMon is available on the [PowerShell Gallery](https://www.powershellgallery.com/packages/PoShMon) so you can install it directly from the gallery onto your local workstation or server using
+PoShMon can be run from a server or even directly from your workstation, but you first need to make sure that the PowerShell module is installed on the machine in question. PoShMon is available on the [PowerShell Gallery](https://www.powershellgallery.com/packages/PoShMon) so you can install it directly from the gallery onto your local workstation or server using:
 
-`PS> Install-Module -Name PoShMon`
+**`PS> Install-Module -Name PoShMon`**
 
-You only need to install it to one location, not to every environment you want to monitor (remember, it's 'agent-less'). For instance, if you have a SharePoint farm with 4 servers, a SQL Server cluster with 2 servers and an Office Web Apps / Office Online Server farm with 2 servers, you'd only need to run this command ***once*** - on whatever server you want to do the monitoring ***from***. This could even be your main workstation - it doesn't need to be an actual server.
+You only need to install it to one location, not to every environment you want to monitor (remember, it's 'agent-less'). For instance, if you have a SharePoint farm with 4 servers that has a SQL Server cluster with 2 servers, you'd only need to run this command ***once*** - on whatever server you want to do the monitoring ***from***. This could even be your main workstation - it doesn't need to be an actual server.
 
-After installing the module, it should be loaded from the PowerShell modules folder automatically every time you start PowerShell or the PowerShell ISE. However, because you've just installed it, you might need to import the module explicitly this first time into your running PowerShell session. You can do this by running
+### Loading the PoShMon Module
+After installing the module, it should be loaded from the PowerShell modules folder automatically every time you start PowerShell or the PowerShell ISE. However, because you've just installed it, you might need to import the module explicitly this first time into your running PowerShell session. You can do this by running:
 
-`PS> Import-Module -Name PoShMon`
+**`PS> Import-Module -Name PoShMon`**
 
 As an alternative, if you want to run the latest checked-in version of the code directly from GitHub, you can Clone or download this GitHub repo to get the latest copy, but you'll need to run the `Import-Module` command after that, pointing to the downloaded PoShMon.psd1 file.
 
 ## Running Your First Monitoring Task
 Once you've installed the module, you can immediately run a monitoring task with just one command:
 
-`PS> Invoke-OSMonitoring -PoShMonConfiguration (New-PoShMonConfiguration {}) `
+**`PS> Invoke-OSMonitoring -PoShMonConfiguration (New-PoShMonConfiguration {}) `**
 
 (Note all the braces - these are all required for now).
 
@@ -35,21 +36,21 @@ Name                           Value
 NoIssuesFound                  True
 OutputHeaders                  {EventID, InstanceCount, Source, User...}
 ElapsedTime                    00:00:00.1604451
-SectionHeader                  Critical Event Log Issues
+**SectionHeader                  Critical Event Log Issues**
 OutputValues                   {System.Collections.Hashtable}
-NoIssuesFound                  True 
+**NoIssuesFound                  True**
 OutputHeaders                  {ServerName, CPULoad}
 ElapsedTime                    00:00:01.0033737
-SectionHeader                  Server CPU Load Review
+**SectionHeader                  Server CPU Load Review**
 OutputValues                   {System.Collections.Hashtable}
-NoIssuesFound                  True
+**NoIssuesFound                  True**
 ...
 ```
-As a first step, have a look at the `SectionHeader` values and the `NoIssuesFound` - that will tell you if those respective sessions have anything to report. However, you might want to inspect the output a little more, so perhaps return the monitoring run into a variable that you can then inspect or work with.
+As a first step, have a look at the **`SectionHeader`** values and the **`NoIssuesFound`** (highlighted above) - that will tell you if those respective sessions have anything to report. However, you might want to inspect the output a little more, so perhaps return the monitoring run into a variable that you can then inspect or work with.
 
 If any issues ***are*** found in the run, they will be reported in the console output. For instance, if we modify the earlier monitoring command, and tell it to report CPU usage above 5% as problematic, it will give us a warning if this occurs. The following command will achieve this:
 
-`PS> Invoke-OSMonitoring -PoShMonConfiguration (New-PoShMonConfiguration { OperatingSystem -CPULoadThresholdPercent 5 })`
+**`PS> Invoke-OSMonitoring -PoShMonConfiguration (New-PoShMonConfiguration { OperatingSystem -CPULoadThresholdPercent 5 })`**
 
 (Note that we've now introduced some operating-system specific configuration options)
 
@@ -60,7 +61,6 @@ We might also want to see more explicitly what PoShMon is actually doing. To do 
 
 `PS> Invoke-OSMonitoring -PoShMonConfiguration (New-PoShMonConfiguration { OperatingSystem -CPULoadThresholdPercent 5 }) -Verbose`
 
-## I Want To...
 Now you'd see output similar to:
 
 ```
@@ -70,7 +70,7 @@ VERBOSE: 		No Entries Found In Time Specified
 VERBOSE: Complete 'Critical Event Log Issues' Test, Issues Found: No
 VERBOSE: Initiating 'Server CPU Load Review' Test...
 VERBOSE: 	localhost: 29%
-WARNING: 	CPU Load (29%) is above variance threshold (5%)
+**WARNING: 	CPU Load (29%) is above variance threshold (5%)**
 VERBOSE: Complete 'Server CPU Load Review' Test, Issues Found: Yes
 VERBOSE: Initiating 'Memory Review' Test...
 VERBOSE: 	MyMachine : 7.88 : 2.51
@@ -87,6 +87,7 @@ Note our Warning appearing inside there, but this time it's in context with all 
 
 That's it for now for a Quick Start. To find out more, please choose from the following topics:
 
+## I Want To...
 ( WORK IN PROGRESS - COMING SOON )
 * I want to **monitor a remote server** or set of servers
 * I want to **monitor a SharePoint server** or farm
