@@ -34,14 +34,14 @@ Name                           Value
 NoIssuesFound                  True
 OutputHeaders                  {EventID, InstanceCount, Source, User...}
 ElapsedTime                    00:00:00.1604451
-**SectionHeader                  Critical Event Log Issues**
+SectionHeader                  Critical Event Log Issues
 OutputValues                   {System.Collections.Hashtable}
-**NoIssuesFound                  True**
+NoIssuesFound                  True
 OutputHeaders                  {ServerName, CPULoad}
 ElapsedTime                    00:00:01.0033737
-**SectionHeader                  Server CPU Load Review**
+SectionHeader                  Server CPU Load Review
 OutputValues                   {System.Collections.Hashtable}
-**NoIssuesFound                  True**
+NoIssuesFound                  True
 ...
 ```
 As a first step, have a look at the **`SectionHeader`** values and the **`NoIssuesFound`** (highlighted above) - that will tell you if those respective sessions have anything to report. However, you might want to inspect the output a little more, so perhaps return the monitoring run into a variable that you can then inspect or work with.
@@ -68,7 +68,7 @@ VERBOSE: 		No Entries Found In Time Specified
 VERBOSE: Complete 'Critical Event Log Issues' Test, Issues Found: No
 VERBOSE: Initiating 'Server CPU Load Review' Test...
 VERBOSE: 	localhost: 29%
-**WARNING: 	CPU Load (29%) is above variance threshold (5%)**
+WARNING: 	CPU Load (29%) is above variance threshold (5%)
 VERBOSE: Complete 'Server CPU Load Review' Test, Issues Found: Yes
 VERBOSE: Initiating 'Memory Review' Test...
 VERBOSE: 	MyMachine : 7.88 : 2.51
