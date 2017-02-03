@@ -5,9 +5,9 @@ Building on the example in the [Getting Started](https://github.com/HiltonGiesen
 At the moment this is fine, because there's not much configuration we're providing. However, as we start to add settings, like a list of servers to monitor, what services and event log settings we want to include, various notification settings (e.g. email, PushBullet and so on) then having this all on one line is going to get messy. Let's look at splitting it out into something more manageable.
 
 ##Table of Contents
-* [Splitting Out the PoShMon Configuration]()
-* [Monitoring Multiple Servers]()
-* [Adding Email Notification Settings]()
+* [Splitting Out the PoShMon Configuration](https://github.com/HiltonGiesenow/PoShMon/wiki/A-More-Advanced-Configuration#splitting-out-the-poshmon-configuration)
+* [Monitoring Multiple Servers](https://github.com/HiltonGiesenow/PoShMon/wiki/A-More-Advanced-Configuration#monitoring-multiple-servers)
+* [Adding Email Notification Settings](https://github.com/HiltonGiesenow/PoShMon/wiki/A-More-Advanced-Configuration#adding-email-notification-settings)
 
 ## Splitting Out the PoShMon Configuration
 First, let's split out the creating of the Configuration object, as follows:
