@@ -81,7 +81,7 @@ That's it for this Quick Start. The next step is look at [creating a more comple
 
 ## I Want To...
 ( WORK IN PROGRESS - COMING SOON )
-* I want to **monitor a remote server** or set of servers
+* I want to **[monitor a remote server or set of servers](https://github.com/HiltonGiesenow/PoShMon/wiki/A-More-Advanced-Configuration#monitoring-multiple-servers)**
 * I want to **monitor a SharePoint server** or farm
 * I want to **get notified** of all the monitoring output
     * I want to get notified only when things **fail**
