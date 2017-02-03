@@ -4,6 +4,12 @@ Building on the example in the [Getting Started](https://github.com/HiltonGiesen
 
 At the moment this is fine, because there's not much configuration we're providing. However, as we start to add settings, like a list of servers to monitor, what services and event log settings we want to include, various notification settings (e.g. email, PushBullet and so on) then having this all on one line is going to get messy. Let's look at splitting it out into something more manageable.
 
+##Table of Contents
+* [Splitting Out the PoShMon Configuration]()
+* [Monitoring Multiple Servers]()
+* [Adding Email Notification Settings]()
+
+## Splitting Out the PoShMon Configuration
 First, let's split out the creating of the Configuration object, as follows:
 
 ```
@@ -32,7 +38,8 @@ $poShMonConfiguration = New-PoShMonConfiguration {
 Invoke-OSMonitoring -PoShMonConfiguration $poShMonConfiguration -Verbose
 ```
 
-We're now ready to add the next setting, which is the set of servers we want to monitor. This requires us to add the "General" configuration element, as follows:
+## Monitoring Multiple Servers
+Now that we have our PoShMonConfiguration separated out more explicitly, let's specify which servers we want to monitor. This requires us to add a new configuration section - the 'General configuration element. The General section has a few settings we can specify and one of these is the 'ServerNames' option which accepts an array of the various servers we want to monitor in the run, as follows:
 
 ```
 $poShMonConfiguration = New-PoShMonConfiguration {
@@ -43,7 +50,12 @@ $poShMonConfiguration = New-PoShMonConfiguration {
 Invoke-OSMonitoring -PoShMonConfiguration $poShMonConfiguration -Verbose
 ```
 
-To make the example a little more complete, I've also told PoShMon how far back in time to go when analysing things like the Event Log history or any similar history logs (such as the Timer Job and User Profile Sync histories for SharePoint monitoring). Let's also add some email notification settings:
+It's important to note that whatever other settings to specify will apply equally to each of these servers. In this example, for instance, both 'Server1' and 'Server2' will have their 'Error' and 'Warning' event log entries analyzed and both will be scanned for the 'BITS' service to be running.
+
+To make the above example a little more complete, I've also told PoShMon how far back in time to go when analysing things like the Event Log history or any similar history logs (such as the Timer Job and User Profile Sync histories for SharePoint monitoring). In this case, I've told PoShMon to go 30 minutes back into the logs.
+
+## Adding Email Notification Settings
+Let's also add some email notification settings:
 
 ```
 $poShMonConfiguration = New-PoShMonConfiguration {
