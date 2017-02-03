@@ -88,3 +88,18 @@ Invoke-OSMonitoring -PoShMonConfiguration $poShMonConfiguration -Verbose
 ```
 
 HOWEVER, there's one really important thing you need to be careful of now - the line continuation ('`' character). If you miss one, it will misconfigure the monitoring! Depending on what you misconfigure, it might tell you easily, but it also might not so **use with caution**. 
+
+Now that you've learned all the basics, please select a specific topic below based on what you're trying to do.
+
+## I Want To...
+( WORK IN PROGRESS - COMING SOON )
+* I want to **monitor a remote server** or set of servers
+* I want to **monitor a SharePoint server** or farm
+* I want to **get notified** of all the monitoring output
+    * I want to get notified only when things **fail**
+    * I want to get notified to my mobile device via **PushBullet**
+    * I want my team to get notified to our **Office 365 Teams** channel
+* I want to **schedule PoShMon** to run automatically
+* I want to **skip** certain tests
+    * I want to find out **which tests exist** in PoShMon
+* I want to **change a monitoring threshhold** (e.g. CPU, memory, hard drive)
