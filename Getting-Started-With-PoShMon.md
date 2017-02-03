@@ -77,7 +77,7 @@ VERBOSE: Complete 'Memory Review' Test, Issues Found: No
 ```
 Note our Warning appearing inside there, but this time it's in context with all the tests being run. Each test will report that it's starting and ending, as well as providing information about what it discovers.
 
-That's it for now for a Quick Start. To find out more, please choose from one of the topics below.
+That's it for this Quick Start. The next step is look at [creating a more complex configuration](https://github.com/HiltonGiesenow/PoShMon/wiki/A-More-Advanced-Configuration) and once that's done you can choose from one of the specific topics below.
 
 ## I Want To...
 ( WORK IN PROGRESS - COMING SOON )
