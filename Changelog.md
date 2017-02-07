@@ -1,3 +1,10 @@
+0.11.0
+* Created 'Self-Healing' Framework into which custom scripts can be injected
+* Added ability to skip auto-discovered Windows services
+* Fixed bug where Pushbullet and Office 365 Teams were not showing Environment name
+* Fixed bug in harddrive space percent test
+* Fixed bug in cpu test for standalone 'minimal config test
+
 0.10.1
 * Added Proxy settings to enable PushBullet and 0365 Teams connectivity
 * Introduced a 'minimum configuration' for local machine monitoring
