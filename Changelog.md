@@ -1,3 +1,9 @@
+0.12.0
+* Added Office Web Apps / Office Online Server monitoring
+* Added some style to Email output
+* Changed display to Hard Drive and Memory output
+* Fixed bug in email footer for skipped tests
+
 0.11.0
 * Created 'Self-Healing' Framework into which custom scripts can be injected
 * Added ability to skip auto-discovered Windows services
