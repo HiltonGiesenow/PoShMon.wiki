@@ -1,3 +1,6 @@
+**Note: 
+The information on this page is out of date - PoShMon now includes a "Self-repair" framework that you can hook into (see the `Invoke-Repairs` function) - documentation still to be updated.**
+
 While PoShMon itself only performs monitoring and notification, one of it's important design decisions is to return the full output of the monitoring operation. This output, combined with the information in your PoShMonConfiguration instance, can be used to review any failing items and run scripts to automatically correct. This means, for instance, that instead of just calling
 ```
 Invoke-OSMonitoring -PoShMonConfiguration $poShMonConfiguration
