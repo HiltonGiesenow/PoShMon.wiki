@@ -1,3 +1,10 @@
+0.13.0
+* Implemented CI server
+* Created a Merger framework (to merge multiple outputs)
+* Create a Merger for OS output
+* Removed ApplicationName from SharePoint Job Health Test
+* Add 'Last Reboot Time' test  
+
 0.12.0
 * Added Office Web Apps / Office Online Server monitoring
 * Added some style to Email output
