@@ -1,4 +1,5 @@
 0.13.0
+* Implement hyperlinks in output
 * Implemented CI server
 * Created a Merger framework (to merge multiple outputs)
 * Create a Merger for OS output
