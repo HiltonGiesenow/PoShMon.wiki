@@ -1,3 +1,11 @@
+0.15.0
+* Bug fixes for Pushbullet and Microsoft Teams message posting
+* Added sample for self-healing
+* Minor code cleanups
+
+0.14.0
+* Integration with Operation Validation Framework (OVF)
+
 0.13.0
 * Implement hyperlinks in output
 * Implemented CI server
