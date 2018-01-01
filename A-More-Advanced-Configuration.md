@@ -39,6 +39,8 @@ Invoke-OSMonitoring -PoShMonConfiguration $poShMonConfiguration -Verbose
 ```
 
 ## Monitoring Multiple Servers
+[Please note, before connecting to multiple remote servers, be sure to **read the short [Prequisites guide](https://github.com/HiltonGiesenow/PoShMon/wiki/Prerequisites)**]
+
 Now that we have our PoShMonConfiguration separated out more explicitly, let's specify which servers we want to monitor. This requires us to add a new configuration section - the 'General' configuration element. The General section has a few settings we can specify and one of these is the 'ServerNames' option which accepts an array of the various servers we want to monitor in the run, as follows:
 
 ```
