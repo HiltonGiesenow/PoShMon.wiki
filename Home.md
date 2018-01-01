@@ -1,1 +1,3 @@
 Welcome to the wiki documentation for the PoShMon project. If you want an short overview of the tool, how to get started, and what it's goal is, simple have a look at the [home page](https://github.com/HiltonGiesenow/PoShMon) of this project. Here in the wiki you'll find more detailed guidance on more specific items.
+
+The best place to get started though is the [Getting Started Guide](https://github.com/HiltonGiesenow/PoShMon/wiki/Getting-Started-With-PoShMon).
