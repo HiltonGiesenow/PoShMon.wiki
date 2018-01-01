@@ -91,6 +91,22 @@ Invoke-OSMonitoring -PoShMonConfiguration $poShMonConfiguration -Verbose
 
 HOWEVER, there's one really important thing you need to be careful of now - the line continuation ('`' character). If you miss one, it will misconfigure the monitoring! Depending on what you misconfigure, it might tell you easily, but it also might not so **use with caution**. 
 
+## Using an External Configuration File
+Of course, the smallest configuration code you can have is to externalise the configuration altogether, for instance into a separate file. The easiest way to do this is to create your configuration as before, and then simply save it out to a separate file. The following command will do this:
+```
+$poShMonConfiguration | Export-Clixml C:\Temp\PoShMonSampleConfig.xml
+```
+(where `C:\Temp\PoShMonSampleConfig.xml` is of course the file your choosing to store your configuration in)
+
+You only need to do this once, and thereafter you can simply read this configuration whenever you want to use it to call PoShMon. The first step is to read the contents of the file into a variable, and then go ahead and use it, as follows:
+
+```
+$$poShMonConfiguration2 = Import-Clixml C:\Temp\PoShMonConfig.xml
+Invoke-OSMonitoring -PoShMonConfiguration $poShMonConfiguration2 -Verbose
+```
+
+
+
 ## Monitoring Multiple Servers
 [Please note, before connecting to multiple remote servers, be sure to **read the short [Prequisites guide](https://github.com/HiltonGiesenow/PoShMon/wiki/Prerequisites)**]
 
