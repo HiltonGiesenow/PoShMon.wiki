@@ -105,38 +105,3 @@ You only need to do this once, and thereafter you can simply read this configura
 $$poShMonConfiguration2 = Import-Clixml C:\Temp\PoShMonConfig.xml
 Invoke-OSMonitoring -PoShMonConfiguration $poShMonConfiguration2 -Verbose
 ```
-
-
-
-## Monitoring Multiple Servers
-[Please note, before connecting to multiple remote servers, be sure to **read the short [Prequisites guide](https://github.com/HiltonGiesenow/PoShMon/wiki/Prerequisites)**]
-
-Now that we have our PoShMonConfiguration separated out more explicitly, let's specify which servers we want to monitor. This requires us to add a new configuration section - the 'General' configuration element. The General section has a few settings we can specify and one of these is the 'ServerNames' option which accepts an array of the various servers we want to monitor in the run, as follows:
-
-```
-$poShMonConfiguration = New-PoShMonConfiguration {
-            General -MinutesToScanHistory 30 -ServerNames 'Server1','Server2'
-            OperatingSystem -EventLogCodes 'Error','Warning' -WindowsServices 'BITS'
-        }
-
-Invoke-OSMonitoring -PoShMonConfiguration $poShMonConfiguration -Verbose
-```
-
-It's important to note that whatever other settings to specify will apply equally to each of these servers. In this example, for instance, both 'Server1' and 'Server2' will have their 'Error' and 'Warning' event log entries analyzed and both will be scanned for the 'BITS' service to be running.
-
-To make the above example a little more complete, I've also told PoShMon how far back in time to go when analysing things like the Event Log history or any similar history logs (such as the Timer Job and User Profile Sync histories for SharePoint monitoring). In this case, I've told PoShMon to go 30 minutes back into the logs.
-
-## Adding Email Notification Settings
-Let's also add some email notification settings:
-
-```
-$poShMonConfiguration = New-PoShMonConfiguration {
-            General -MinutesToScanHistory 30 -ServerNames 'Server1','Server2'
-            OperatingSystem -EventLogCodes 'Error','Warning' -WindowsServices 'BITS'
-            Notifications {
-                Email -ToAddress "me@company.com" -FromAddress "monitoring@company.com" -SmtpServer "smtp.company.com" -Port 1234
-            }
-        }
-
-Invoke-OSMonitoring -PoShMonConfiguration $poShMonConfiguration -Verbose
-```
