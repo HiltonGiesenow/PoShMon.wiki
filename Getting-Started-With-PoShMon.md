@@ -34,12 +34,12 @@ Name                           Value
 NoIssuesFound                  True
 OutputHeaders                  {EventID, InstanceCount, Source, User...}
 ElapsedTime                    00:00:00.1604451
-SectionHeader                  Critical Event Log Issues
+**SectionHeader**                  Critical Event Log Issues
 OutputValues                   {System.Collections.Hashtable}
 NoIssuesFound                  True
 OutputHeaders                  {ServerName, CPULoad}
 ElapsedTime                    00:00:01.0033737
-SectionHeader                  Server CPU Load Review
+**SectionHeader**                  Server CPU Load Review
 OutputValues                   {System.Collections.Hashtable}
 NoIssuesFound                  True
 ...
