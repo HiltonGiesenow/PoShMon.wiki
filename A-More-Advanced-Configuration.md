@@ -6,7 +6,7 @@ At the moment this is fine, because there's not much configuration we're providi
 
 ## Table of Contents
 * [Splitting Out the PoShMon Configuration](https://github.com/HiltonGiesenow/PoShMon/wiki/A-More-Advanced-Configuration#splitting-out-the-poshmon-configuration)
-* [Creating a More Readable Multi-Line Configuration](https://github.com/HiltonGiesenow/PoShMon/wiki/A-More-Advanced-Configuration#splitting-out-the-poshmon-configuration)
+* [Creating a More Readable Multi-Line Configuration](https://github.com/HiltonGiesenow/PoShMon/wiki/A-More-Advanced-Configuration#creating-a-more-readable-multi-line-configuration)
 * [Monitoring Multiple Servers](https://github.com/HiltonGiesenow/PoShMon/wiki/A-More-Advanced-Configuration#monitoring-multiple-servers)
 * [Adding Email Notification Settings](https://github.com/HiltonGiesenow/PoShMon/wiki/A-More-Advanced-Configuration#adding-email-notification-settings)
 
