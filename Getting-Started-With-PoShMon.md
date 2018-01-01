@@ -1,4 +1,4 @@
-Thanks for choosing to try PoShMon as your monitoring solution! This guide will help you get it installed and to get started with your first monitoring run. Be sure to **read the short [Prequisites guide](https://github.com/HiltonGiesenow/PoShMon/wiki/Prerequisites)** before starting the items below.
+Thanks for choosing to try PoShMon as your monitoring solution! This guide will help you get it installed and to get started with your first monitoring run.
 
 ### Table of Contents
 * [Installation Instructions](https://github.com/HiltonGiesenow/PoShMon/wiki/Getting-Started-With-PoShMon#installation-instructions)
