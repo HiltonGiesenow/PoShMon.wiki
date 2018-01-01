@@ -78,16 +78,3 @@ VERBOSE: Complete 'Memory Review' Test, Issues Found: No
 Note our Warning appearing inside there, but this time it's in context with all the tests being run. Each test will report that it's starting and ending, as well as providing information about what it discovers.
 
 That's it for this Quick Start. The next step is look at [creating a more complex configuration](https://github.com/HiltonGiesenow/PoShMon/wiki/A-More-Advanced-Configuration) and once that's done you can choose from one of the specific topics below.
-
-## I Want To...
-( WORK IN PROGRESS - COMING SOON )
-* I want to **[monitor a remote server or set of servers](https://github.com/HiltonGiesenow/PoShMon/wiki/A-More-Advanced-Configuration#monitoring-multiple-servers)**
-* I want to **monitor a SharePoint server** or farm
-* I want to **get notified** of all the monitoring output
-    * I want to get notified only when things **fail**
-    * I want to get notified to my mobile device via **PushBullet**
-    * I want my team to get notified to our **Office 365 Teams** channel
-* I want to **schedule PoShMon** to run automatically
-* I want to **skip** certain tests
-    * I want to find out **which tests exist** in PoShMon
-* I want to **change a monitoring threshhold** (e.g. CPU, memory, hard drive)
