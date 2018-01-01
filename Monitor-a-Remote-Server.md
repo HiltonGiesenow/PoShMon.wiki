@@ -1,4 +1,6 @@
 ##WORK IN PROGRESS
+**Read the short [Prequisites guide](https://github.com/HiltonGiesenow/PoShMon/wiki/Prerequisites)** before starting the items below.
+
 ```
 $poShMonConfiguration = New-PoShMonConfiguration {
             OperatingSystem -EventLogCodes 'Error','Warning' -WindowsServices 'BITS'
