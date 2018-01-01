@@ -77,6 +77,6 @@ VERBOSE: 	MyMachine : 7.88 : 2.51
 VERBOSE: Complete 'Memory Review' Test, Issues Found: No
 ...
 ```
-Note our Warning appearing inside there, but this time it's in context with all the tests being run. Each test will report that it's starting and ending, as well as providing information about what it discovers.
+Note that the same **Warning** line appears inside there, but this time it's in context with all the tests being run. Each test will report that it's starting and ending, as well as providing information about what it discovers. This is aside from any errors or warnings actually identified.
 
 That's it for this Quick Start. The next step is look at [creating a more complex configuration](https://github.com/HiltonGiesenow/PoShMon/wiki/A-More-Advanced-Configuration) and once that's done you can choose from one of the specific topics below.
