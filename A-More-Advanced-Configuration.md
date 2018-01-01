@@ -6,6 +6,7 @@ At the moment this is fine, because there's not much configuration we're providi
 
 ## Table of Contents
 * [Splitting Out the PoShMon Configuration](https://github.com/HiltonGiesenow/PoShMon/wiki/A-More-Advanced-Configuration#splitting-out-the-poshmon-configuration)
+* [Creating a More Readable Multi-Line Configuration](https://github.com/HiltonGiesenow/PoShMon/wiki/A-More-Advanced-Configuration#splitting-out-the-poshmon-configuration)
 * [Monitoring Multiple Servers](https://github.com/HiltonGiesenow/PoShMon/wiki/A-More-Advanced-Configuration#monitoring-multiple-servers)
 * [Adding Email Notification Settings](https://github.com/HiltonGiesenow/PoShMon/wiki/A-More-Advanced-Configuration#adding-email-notification-settings)
 
@@ -36,6 +37,24 @@ $poShMonConfiguration = New-PoShMonConfiguration {
         }
 
 Invoke-OSMonitoring -PoShMonConfiguration $poShMonConfiguration -Verbose
+```
+
+## Creating a More Readable Multi-Line Configuration
+The above sample is hopefully not too hard to follow, but it can get a little messier once we have a bunch of configuration sections included, each with their own settings. Take the following as an example:
+
+```
+$poShMonConfiguration = New-PoShMonConfiguration {
+                General -EnvironmentName 'SharePoint' -MinutesToScanHistory 15 -PrimaryServerName 'SPAPPSVR01' -ConfigurationName SpFarmPosh -TestsToSkip "SPDatabaseHealth","SPUPSSyncHealth"
+                OperatingSystem -EventLogCodes 'Error','Warning' -WindowsServices 'BITS'
+                WebSite -WebsiteDetails @{ 
+                                        "http://intranet" = "Read our terms"
+                                        "http://extranet.company.com" = "Read our terms"
+                                     }
+                Notifications -When OnlyOnFailure {
+                    Email -ToAddress "SharePointTeam@Company.com" -FromAddress "Monitoring@company.com" -SmtpServer "EXCHANGE.COMPANY.COM"
+                }
+                
+            }
 ```
 
 ## Monitoring Multiple Servers
