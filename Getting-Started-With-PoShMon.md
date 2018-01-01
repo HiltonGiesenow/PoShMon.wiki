@@ -34,17 +34,17 @@ Name                           Value
 NoIssuesFound                  True
 OutputHeaders                  {EventID, InstanceCount, Source, User...}
 ElapsedTime                    00:00:00.1604451
-**SectionHeader**                  Critical Event Log Issues
+SectionHeader                  Critical Event Log Issues
 OutputValues                   {System.Collections.Hashtable}
 NoIssuesFound                  True
 OutputHeaders                  {ServerName, CPULoad}
 ElapsedTime                    00:00:01.0033737
-**SectionHeader**                  Server CPU Load Review
+SectionHeader                  Server CPU Load Review
 OutputValues                   {System.Collections.Hashtable}
 NoIssuesFound                  True
 ...
 ```
-As a first step, have a look at the **`SectionHeader`** values and the **`NoIssuesFound`** (highlighted above) - that will tell you if those respective sessions have anything to report. However, you might want to inspect the output a little more, so perhaps return the monitoring run into a variable that you can then inspect or work with.
+As a first step, have a look at the **`SectionHeader`** values and the **`NoIssuesFound`** entries. These tell you what output has been returned from your monitoring (the "Sections" and whether there where any issues found within them, i.e. if those respective sessions have anything to report. However, you might want to inspect the output a little more, so perhaps return the monitoring run into a variable that you can then inspect or work with.
 
 If any issues ***are*** found in the run, they will be reported in the console output. For instance, if we modify the earlier monitoring command, and tell it to report CPU usage above 5% as problematic, it will give us a warning if this occurs. The following command will achieve this:
 
