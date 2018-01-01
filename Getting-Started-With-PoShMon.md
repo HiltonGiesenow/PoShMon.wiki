@@ -55,7 +55,7 @@ If any issues ***are*** found in the run, they will be reported in the console o
 The above command might now start to report 'high' CPU usage to the console, as follows:
 `WARNING: 	CPU Load (27%) is above variance threshold (5%)`
 
-Note that we've also introduced some ***operating-system specific*** configuration options in the above example, in the form of the **OperatingSystem** parameter, where we've asked to be alerted if the CPU usage is above a specific threshold percent, in this case 5%.
+Note that we've also introduced some ***operating-system specific*** configuration options in the above example, in the form of the `OperatingSystem` parameter, where we've asked to be alerted if the CPU usage is above a specific threshold percent, in this case 5%.
 
 We might also want to see more explicitly what PoShMon is actually doing. To do so, simply add the `Verbose` switch to the earlier command, as follows:
 
