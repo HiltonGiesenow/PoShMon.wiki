@@ -44,16 +44,18 @@ OutputValues                   {System.Collections.Hashtable}
 NoIssuesFound                  True
 ...
 ```
-As a first step, have a look at the **`SectionHeader`** values and the **`NoIssuesFound`** entries. These tell you what output has been returned from your monitoring (the "Sections" and whether there where any issues found within them, i.e. if those respective sessions have anything to report. However, you might want to inspect the output a little more, so perhaps return the monitoring run into a variable that you can then inspect or work with.
+As a first step, have a look at the **`SectionHeader`** values and the **`NoIssuesFound`** entries. These tell you what output has been returned from your monitoring (the "Sections" and whether there where any issues found within them, i.e. if those respective sessions have anything to report. However, you might want to inspect the output a little more, so perhaps return the monitoring run into a variable that you can then inspect or work with. That might look something like this:
+
+**`PS> $monitoringOutput = Invoke-OSMonitoring -PoShMonConfiguration (New-PoShMonConfiguration { OperatingSystem -CPULoadThresholdPercent 5 })`**
 
 If any issues ***are*** found in the run, they will be reported in the console output. For instance, if we modify the earlier monitoring command, and tell it to report CPU usage above 5% as problematic, it will give us a warning if this occurs. The following command will achieve this:
 
 **`PS> Invoke-OSMonitoring -PoShMonConfiguration (New-PoShMonConfiguration { OperatingSystem -CPULoadThresholdPercent 5 })`**
 
-(Note that we've now introduced some operating-system specific configuration options)
-
 The above command might now start to report 'high' CPU usage to the console, as follows:
 `WARNING: 	CPU Load (27%) is above variance threshold (5%)`
+
+Note that we've also introduced some ***operating-system specific*** configuration options in the above example, in the form of the **OperatingSystem** parameter, where we've asked to be alerted if the CPU usage is above a specific threshold percent, in this case 5%.
 
 We might also want to see more explicitly what PoShMon is actually doing. To do so, simply add the `Verbose` switch to the earlier command, as follows:
 
