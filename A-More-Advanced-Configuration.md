@@ -57,6 +57,38 @@ $poShMonConfiguration = New-PoShMonConfiguration {
             }
 ```
 
+Now, this is definitely better than a one-liner, but you might still find it a little too compressed. Luckily, we can use PowerShell's multi-line character, the '`' character, to split some of these settings out even further, as follows:
+
+```
+$poShMonConfiguration = New-PoShMonConfiguration {
+            General `
+                -MinutesToScanHistory 30 `
+                -ServerNames 'Server1','Server2'
+            OperatingSystem `
+                -EventLogCodes 'Error','Warning' `
+                -WindowsServices 'BITS'
+            Notifications {
+                Email `
+                    -ToAddress "me@company.com" `
+                    -FromAddress "monitoring@company.com" `
+                    -SmtpServer "smtp.company.com" `
+                    -Port 1234
+            }
+        }
+
+Invoke-OSMonitoring -PoShMonConfiguration $poShMonConfiguration -Verbose
+```
+
+Now, this is (imho) a lot more readable. It's a little 'high' in that there's a longer scroll bar, but the ISE, for instance, will let me collapse that down (using the '-' sign in the margin) to just
+
+```
+$poShMonConfiguration = New-PoShMonConfiguration {...}
+
+Invoke-OSMonitoring -PoShMonConfiguration $poShMonConfiguration -Verbose
+```
+
+HOWEVER, there's one really important thing you need to be careful of now - the line continuation ('`' character). If you miss one, it will misconfigure the monitoring! Depending on what you misconfigure, it might tell you easily, but it also might not so **use with caution**. 
+
 ## Monitoring Multiple Servers
 [Please note, before connecting to multiple remote servers, be sure to **read the short [Prequisites guide](https://github.com/HiltonGiesenow/PoShMon/wiki/Prerequisites)**]
 
@@ -90,37 +122,7 @@ $poShMonConfiguration = New-PoShMonConfiguration {
 Invoke-OSMonitoring -PoShMonConfiguration $poShMonConfiguration -Verbose
 ```
 
-Now, this is definitely better than a one-liner, but you might still find it a little too compressed. Luckily, we can use PowerShell's multi-line character, the '`' character, to split some of these settings out even further, as follows:
 
-```
-$poShMonConfiguration = New-PoShMonConfiguration {
-            General `
-                -MinutesToScanHistory 30 `
-                -ServerNames 'Server1','Server2'
-            OperatingSystem `
-                -EventLogCodes 'Error','Warning' `
-                -WindowsServices 'BITS'
-            Notifications {
-                Email `
-                    -ToAddress "me@company.com" `
-                    -FromAddress "monitoring@company.com" `
-                    -SmtpServer "smtp.company.com" `
-                    -Port 1234
-            }
-        }
-
-Invoke-OSMonitoring -PoShMonConfiguration $poShMonConfiguration -Verbose
-```
-
-Now, this is (imho) a lot more readable. It's a little 'high' in that there's a longer scroll bar, but the ISE, for instance, will let me collapse that down (using the '-' sign in the margin) to just
-
-```
-$poShMonConfiguration = New-PoShMonConfiguration {...}
-
-Invoke-OSMonitoring -PoShMonConfiguration $poShMonConfiguration -Verbose
-```
-
-HOWEVER, there's one really important thing you need to be careful of now - the line continuation ('`' character). If you miss one, it will misconfigure the monitoring! Depending on what you misconfigure, it might tell you easily, but it also might not so **use with caution**. 
 
 Now that you've learned all the basics, please select a specific topic below based on what you're trying to do.
 
