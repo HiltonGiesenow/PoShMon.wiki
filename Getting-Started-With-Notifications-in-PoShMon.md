@@ -1,4 +1,4 @@
-**Work in Progress**
+**----NOTE: Work in Progress----**
 ## Adding Email Notification Settings
 Let's also add some email notification settings:
 
