@@ -8,6 +8,7 @@
     * I want to get notified only when things **fail**
     * I want to get notified to my mobile device via **PushBullet**
     * I want my team to get notified to our **Office 365 Teams** channel
+    * I want to get notified to my mobile device via **SMS**
 * I want to **schedule PoShMon** to run automatically
 * I want to **skip** certain tests
     * I want to find out **which tests exist** in PoShMon
