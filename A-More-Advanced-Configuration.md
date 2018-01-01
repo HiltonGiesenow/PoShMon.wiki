@@ -40,7 +40,7 @@ Invoke-OSMonitoring -PoShMonConfiguration $poShMonConfiguration -Verbose
 ```
 
 ## Creating a More Readable Multi-Line Configuration
-The above sample is hopefully not too hard to follow, but it can get a little messier once we have a bunch of configuration sections included, each with their own settings. Take the following as an example:
+The above sample is hopefully not too hard to follow, but it can get a little messier once we have a bunch of configuration sections included, each with their own settings. Take the following detailed configuration for a SharePoint farm as an example:
 
 ```
 $poShMonConfiguration = New-PoShMonConfiguration {
@@ -62,24 +62,26 @@ Now, this is definitely better than a one-liner, but you might still find it a l
 ```
 $poShMonConfiguration = New-PoShMonConfiguration {
             General `
-                -MinutesToScanHistory 30 `
-                -ServerNames 'Server1','Server2'
+                -EnvironmentName 'SharePoint' `
+                -MinutesToScanHistory 15 `
+                -PrimaryServerName 'SPAPPSVR01' `
+                -ConfigurationName SpFarmPosh `
+                -TestsToSkip "SPDatabaseHealth","SPUPSSyncHealth"
             OperatingSystem `
                 -EventLogCodes 'Error','Warning' `
                 -WindowsServices 'BITS'
             Notifications {
                 Email `
-                    -ToAddress "me@company.com" `
-                    -FromAddress "monitoring@company.com" `
-                    -SmtpServer "smtp.company.com" `
-                    -Port 1234
+                    -ToAddress "SharePointTeam@Company.com" `
+                    -FromAddress "Monitoring@company.com" `
+                    -SmtpServer "smtp.company.com"
             }
         }
 
 Invoke-OSMonitoring -PoShMonConfiguration $poShMonConfiguration -Verbose
 ```
 
-Now, this is (imho) a lot more readable. It's a little 'high' in that there's a longer scroll bar, but the ISE, for instance, will let me collapse that down (using the '-' sign in the margin) to just
+Now, this is (imho) a lot more readable. It's a little 'high' in that there's a longer scroll bar, but the ISE or Visual Studio Code, for instance, will let me collapse that down (using the '-' sign in the margin) to just the following:
 
 ```
 $poShMonConfiguration = New-PoShMonConfiguration {...}
