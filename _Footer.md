@@ -4,7 +4,7 @@
 * Learn more about **[PoShMon Configuration style and formatting](https://github.com/HiltonGiesenow/PoShMon/wiki/A-More-Advanced-Configuration)** 
 * I want to **[monitor a remote server or set of servers](https://github.com/HiltonGiesenow/PoShMon/wiki/A-More-Advanced-Configuration#monitoring-multiple-servers)**
 * I want to **monitor a SharePoint server** or farm
-* I want to **get notified** of all the monitoring output
+* I want to **[get notified](https://github.com/HiltonGiesenow/PoShMon/wiki/Getting-Started-With-Notifications-in-PoShMon)** of all the monitoring output
     * I want to get notified only when things **fail**
     * I want to get notified to my mobile device via **PushBullet**
     * I want my team to get notified to our **Office 365 Teams** channel
