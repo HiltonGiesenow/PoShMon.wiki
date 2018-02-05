@@ -1,3 +1,20 @@
+1.0.0
+* Official 1.0.0 release
+* Added SMS notification via Twilio
+* Improved SharePoint Distributed Cache health test
+* Fixed some unit tests
+* Fixed Unsupported Verbs warning
+* Notication refactor
+* Fixed failing Websites test for cookie prompt
+* Fixed CPU test failing on local machine
+* Fixed CPU test bug for group of servers
+* Fixed EventLog test bug
+* Improved failure message for Windows Service tests
+
+0.15.1
+* Adding capability to run without any config (to scan local machine)
+* Minor wording change
+
 0.15.0
 * Bug fixes for Pushbullet and Microsoft Teams message posting
 * Added sample for self-healing
