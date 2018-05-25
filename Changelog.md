@@ -1,3 +1,8 @@
+1.1.0
+* Added ability to create ad-hoc html report
+* For Drive Space test, added Volume Name to output
+* Added html formatting to Exception emails
+
 1.0.0
 * Official 1.0.0 release
 * Added SMS notification via Twilio
