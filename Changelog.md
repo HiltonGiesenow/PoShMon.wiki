@@ -1,3 +1,8 @@
+1.1.1
+* Various bug fixes in Web tests
+* Renamed html ad hoc report function
+* Various bug fixes in html ad hoc report function
+
 1.1.0
 * Added ability to create ad-hoc html report
 * For Drive Space test, added Volume Name to output
