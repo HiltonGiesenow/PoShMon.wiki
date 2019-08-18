@@ -1,3 +1,9 @@
+1.3.0
+* Added storing of exceptions for later resolution, where possible (Exception might be environmental, and repairable)
+* Fixed bug in Windows Event Log monitoring returning empty details
+* Added platform build number to email notifications (SharePoint and OOS)
+* Added ability to set SMTP authentication separately from other Internet access
+
 1.2.0
 * Improved ability to ignore event log entries (based on a minimum count)
 * Added a repair for Office Online Server (previously 'Office Web Apps') to repair the W3C service if stopped
